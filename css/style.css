@@ -226,6 +226,17 @@ footer.site a{color:var(--cream)}
   body{padding-bottom:calc(72px + env(safe-area-inset-bottom,0px))}
 }
 
+/* Aviso de cookies */
+.cookies{position:fixed;z-index:60;left:max(16px,env(safe-area-inset-left,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));width:min(420px,calc(100% - 32px));background:var(--cream);color:var(--night);border-radius:20px;padding:22px;box-shadow:0 20px 50px rgba(0,0,0,.45);display:grid;gap:12px}
+.cookies h2{font-size:1.6rem;color:var(--night)}
+.cookies p{font-size:.97rem;line-height:1.5}
+.cookies a{color:var(--bark);font-weight:600}
+.ck-btns{display:flex;gap:10px;flex-wrap:wrap}
+.ck-btns .btn{min-height:46px;flex:1}
+.cookies .btn-line{color:var(--night);border-color:rgba(23,16,12,.35)}
+.cookies .btn-line:hover{background:var(--night);color:var(--cream);border-color:var(--night)}
+@media (max-width:760px){.cookies{bottom:calc(84px + env(safe-area-inset-bottom,0px))}}
+
 /* Páginas simples */
 .doc{max-width:720px;padding-block:140px 80px}
 .doc h1{font-size:var(--s4);margin-bottom:24px;color:#fff}

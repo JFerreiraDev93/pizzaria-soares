@@ -155,16 +155,32 @@ const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;",
   $("#revNext").addEventListener("click", () => rail.scrollBy({ left: step(), behavior: "smooth" }));
 })();
 
-/* Mapa: só carrega o Google Maps depois de o visitante aceitar (RGPD) */
-(function map() {
-  const btn = $("#loadMap"); if (!btn) return;
-  btn.addEventListener("click", () => {
+/* Consentimento de cookies (RGPD)
+   O mapa do Google só carrega com consentimento. A escolha fica guardada 12 meses
+   neste browser e pode ser mudada em "Cookies", no rodapé. */
+(function consent() {
+  const KEY = "ps-cookies", MAX = 365 * 24 * 3600 * 1000;
+  const get = () => { try { const v = JSON.parse(localStorage.getItem(KEY)); return v && Date.now() - v.t < MAX ? v.maps : null; } catch (e) { return null; } };
+  const set = v => { try { localStorage.setItem(KEY, JSON.stringify({ maps: v, t: Date.now() })); } catch (e) {} };
+  const banner = $("#cookies"), mapBox = $("#map");
+  const placeholder = mapBox ? mapBox.innerHTML : "";
+  function loadMap() {
+    if (!mapBox || mapBox.querySelector("iframe")) return;
     const f = document.createElement("iframe");
     f.src = "https://www.google.com/maps?q=Pizzaria+Soares,+Cabe%C3%A7a+Santa,+Penafiel&output=embed";
     f.title = "Mapa: Pizzaria Soares, Cabeça Santa, Penafiel";
     f.loading = "lazy"; f.referrerPolicy = "no-referrer-when-downgrade";
-    $("#map").replaceChildren(f);
-  });
+    mapBox.replaceChildren(f);
+  }
+  function unloadMap() { if (mapBox && mapBox.querySelector("iframe")) { mapBox.innerHTML = placeholder; bindMapBtn(); } }
+  function choose(v) { set(v); banner.hidden = true; v ? loadMap() : unloadMap(); }
+  function bindMapBtn() { $("#loadMap")?.addEventListener("click", () => choose(true)); }
+  bindMapBtn();
+  $("#ckAccept")?.addEventListener("click", () => choose(true));
+  $("#ckReject")?.addEventListener("click", () => choose(false));
+  document.querySelectorAll("[data-cookie-settings]").forEach(a => a.addEventListener("click", e => { e.preventDefault(); banner.hidden = false; $("#ckAccept").focus(); }));
+  const c = get();
+  if (c === true) loadMap(); else if (c === null && banner) banner.hidden = false;
 })();
 
 /* Copiar número */

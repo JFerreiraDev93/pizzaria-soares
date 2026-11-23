@@ -175,8 +175,8 @@
       </div>
       <div class="map" id="map">
         <div class="map-consent">
-          <p>O mapa é do Google Maps, que pode guardar cookies no seu dispositivo.</p>
-          <button class="btn btn-line" type="button" id="loadMap">Mostrar mapa</button>
+          <p>O mapa está desativado porque recusou os cookies do Google Maps.</p>
+          <button class="btn btn-line" type="button" id="loadMap">Aceitar e mostrar mapa</button>
         </div>
       </div>
     </div>
@@ -193,9 +193,15 @@
 <footer class="site">
   <div class="wrap">
     <span>© <span id="year">2026</span> Pizzaria Soares, snack-bar e hamburgueria artesanal<!-- TODO: NIF / denominação social --></span>
-    <nav aria-label="Ligações legais"><a href="https://www.livroreclamacoes.pt" target="_blank" rel="noopener">Livro de Reclamações</a><a href="privacidade.html">Privacidade</a><a href="https://www.instagram.com/pizzaria__soares/" target="_blank" rel="noopener">Instagram</a></nav>
+    <nav aria-label="Ligações legais"><a href="https://www.livroreclamacoes.pt" target="_blank" rel="noopener">Livro de Reclamações</a><a href="privacidade.html">Privacidade</a><a href="#" data-cookie-settings>Cookies</a><a href="https://www.instagram.com/pizzaria__soares/" target="_blank" rel="noopener">Instagram</a></nav>
   </div>
 </footer>
+
+<section class="cookies" id="cookies" role="dialog" aria-labelledby="ck-title" aria-describedby="ck-text" hidden>
+  <h2 id="ck-title">Cookies</h2>
+  <p id="ck-text">Usamos o Google Maps para mostrar onde estamos. O Google pode guardar cookies no seu dispositivo. Não usamos cookies de publicidade nem de estatística. <a href="privacidade.html">Saber mais</a></p>
+  <div class="ck-btns"><button class="btn btn-call" type="button" id="ckAccept">Aceitar</button><button class="btn btn-line" type="button" id="ckReject">Recusar</button></div>
+</section>
 
 <div class="dock" aria-label="Ações rápidas">
   <a class="btn btn-call" href="tel:+351913260657"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>Ligar</a>
